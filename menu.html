@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Lagan Bites</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="images/favicon.PNG" type="image/svg+xml">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/favicon.PNG" alt="Lagan Bites Logo">
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Book a Table</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="menu-page">
+        <section class="menu-header">
+            <h1>Our Delicious Seafood Menu</h1>
+            <p>Fresh, Local, Sustainably Sourced</p>
+        </section>
+
+        <section class="menu-filters">
+            <div class="filter-group">
+                <label for="category-filter">Category:</label>
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <!-- Categories will be populated via JavaScript -->
+                </select>
+            </div>
+            <div class="filter-group">
+                <div class="dietary-filter">
+                    <div class="dietary-option">
+                        <input type="checkbox" id="vegetarian-filter">
+                        <label for="vegetarian-filter">Vegetarian</label>
+                    </div>
+                    <div class="dietary-option">
+                        <input type="checkbox" id="vegan-filter">
+                        <label for="vegan-filter">Vegan</label>
+                    </div>
+                    <div class="dietary-option">
+                        <input type="checkbox" id="gluten-free-filter">
+                        <label for="gluten-free-filter">Gluten Free</label>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="takeout-filter">
+                    <input type="checkbox" id="takeout-filter">
+                    <label for="takeout-filter">Available for Takeout</label>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-categories">
+            <!-- Menu categories and items will be populated via JavaScript -->
+            <div class="loading">Loading menu items...</div>
+        </section>
+
+        <!-- Shopping Cart Icon -->
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+
+        <!-- Cart Modal -->
+        <div class="cart-modal">
+            <div class="cart-content">
+                <button class="close-cart"><i class="fas fa-times"></i></button>
+                <h2 class="cart-title">Your Order</h2>
+                
+                <div class="cart-items">
+                    <!-- Cart items will be populated via JavaScript -->
+                    <div class="empty-cart">Your cart is empty</div>
+                </div>
+                
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-amount">£0.00</span>
+                </div>
+                
+                <div class="cart-buttons">
+                    <button class="cart-button continue-shopping">Continue Shopping</button>
+                    <button class="cart-button checkout">Checkout</button>
+                </div>
+                
+                <div class="checkout-form">
+                    <h3>Complete Your Order</h3>
+                    <div class="checkout-options">
+                        <div class="checkout-option active" id="pickup-option">Pickup</div>
+                        <div class="checkout-option" id="delivery-option">Delivery</div>
+                    </div>
+                    <form>
+                        <input type="hidden" id="is-delivery" value="false">
+                        <div class="form-group">
+                            <label for="checkout-name">Name</label>
+                            <input type="text" id="checkout-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">Email</label>
+                            <input type="email" id="checkout-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-phone">Phone</label>
+                            <input type="tel" id="checkout-phone" required>
+                        </div>
+                        <div class="form-group" id="delivery-address-container" style="display: none;">
+                            <label for="delivery-address">Delivery Address</label>
+                            <textarea id="delivery-address"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-special-instructions">Special Instructions (Optional)</label>
+                            <textarea id="checkout-special-instructions"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">Place Order</button>
+                    </form>
+                </div>
+                
+                <div class="order-confirmation">
+                    <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Order Confirmed!</h3>
+                    <p class="confirmation-message">Thank you for your order. We've received your request and will process it shortly.</p>
+                    <div class="order-details">
+                        <p><strong>Order ID:</strong> <span id="confirmation-order-id"></span></p>
+                        <p><strong>Total:</strong> <span id="confirmation-total"></span></p>
+                    </div>
+                    <button class="cta-button" id="back-to-menu">Back to Menu</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Lagan Bites. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i> Twitter</a>
+            </div>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
